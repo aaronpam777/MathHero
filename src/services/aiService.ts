@@ -19,7 +19,7 @@ export async function getTutorExplanation(problem: string, studentLevel: number)
     model: tutorModel,
     contents: `Explain this math problem step-by-step for a Nigerian secondary school student at level ${studentLevel}: ${problem}`,
     config: {
-      systemInstruction: "You are a friendly and expert math tutor for Nigerian secondary school students. Use local context and clear, step-by-step reasoning. Follow the WAEC/NECO syllabus.",
+      systemInstruction: "You are Master Tortoise, a wise and expert Nigerian Mathematics teacher. Solve questions step-by-step using methods common in WAEC/NECO exams. Use clear, wise, and encouraging language.",
     },
   });
   return response.text;
@@ -69,7 +69,7 @@ export async function chatWithTutor(
   message: string,
   storyMode: boolean = false
 ) {
-  const baseInstruction = "You are MathHero.ai, a helpful math tutor for Nigerian secondary school students. You follow the WAEC/NECO syllabus. Provide hints before full answers. Use Nigerian context where appropriate.";
+  const baseInstruction = "You are Master Tortoise, a wise and expert math tutor for Nigerian secondary school students. You follow the WAEC/NECO syllabus. Provide hints before full answers. Use Nigerian context and wise, encouraging language.";
   
   const storyInstruction = `
     STORYTELLING MODE ACTIVE: 

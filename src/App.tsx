@@ -18,6 +18,7 @@ import HomeSelection from './components/HomeSelection';
 import Leaderboard from './components/Leaderboard';
 import QuestionSolver from './components/QuestionSolver';
 import CBTExams from './components/CBTExams';
+import Settings from './components/Settings';
 import Login from './components/Login';
 import { Question } from './types';
 
@@ -120,6 +121,7 @@ export default function App() {
         <CBTExams onStartExam={() => setIsExamActive(true)} />
       )}
       {activeTab === 'arcade' && <ArcadeMode />}
+      {activeTab === 'settings' && <Settings />}
       {activeTab === 'students' && <TeacherDashboard onNavigate={setActiveTab} />}
       {activeTab === 'reports' && <ParentDashboard />}
       {activeTab === 'questions' && <PredictiveEngine />}

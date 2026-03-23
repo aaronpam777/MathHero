@@ -19,77 +19,80 @@ const leaderboardData = [
 
 export default function Leaderboard() {
   return (
-    <div className="space-y-8">
+    <div className="space-y-12">
       {/* Top 3 Podium */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-end pt-8">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-10 items-end pt-12">
         {/* 2nd Place */}
-        <div className="bg-white p-8 rounded-[2.5rem] border border-neutral-200 shadow-sm text-center order-2 md:order-1">
-          <div className="w-16 h-16 bg-neutral-100 rounded-2xl flex items-center justify-center text-neutral-400 mx-auto mb-4 relative">
-            <Medal size={32} />
-            <span className="absolute -top-2 -right-2 bg-neutral-400 text-white w-6 h-6 rounded-full text-xs flex items-center justify-center font-bold">2</span>
+        <div className="bg-white p-10 rounded-[3rem] border border-slate-200 shadow-sm text-center order-2 md:order-1 hover:shadow-xl transition-all hover:-translate-y-1">
+          <div className="w-20 h-20 bg-slate-100 rounded-3xl flex items-center justify-center text-slate-400 mx-auto mb-6 relative shadow-inner">
+            <Medal size={40} />
+            <span className="absolute -top-3 -right-3 bg-slate-400 text-white w-8 h-8 rounded-full text-sm flex items-center justify-center font-black border-4 border-white">2</span>
           </div>
-          <h3 className="font-bold text-neutral-900">{leaderboardData[1].name}</h3>
-          <p className="text-xs text-neutral-500 mb-4">{leaderboardData[1].school}</p>
-          <div className="text-2xl font-black text-neutral-900">{leaderboardData[1].points.toLocaleString()}</div>
-          <p className="text-[10px] font-bold uppercase text-neutral-400 tracking-widest">Points</p>
+          <h3 className="font-black text-slate-900 text-lg tracking-tight">{leaderboardData[1].name}</h3>
+          <p className="text-xs font-bold text-slate-500 mb-6 uppercase tracking-widest">{leaderboardData[1].school}</p>
+          <div className="text-3xl font-black text-slate-900 tracking-tighter">{leaderboardData[1].points.toLocaleString()}</div>
+          <p className="text-[10px] font-black uppercase text-slate-400 tracking-[0.2em] mt-1">Points</p>
         </div>
 
         {/* 1st Place */}
-        <div className="bg-emerald-600 p-10 rounded-[3rem] shadow-2xl shadow-emerald-200 text-center order-1 md:order-2 transform md:-translate-y-8 scale-110">
-          <div className="w-20 h-20 bg-white/20 rounded-3xl flex items-center justify-center text-white mx-auto mb-6 relative backdrop-blur-md">
-            <Trophy size={40} />
-            <span className="absolute -top-3 -right-3 bg-amber-400 text-white w-8 h-8 rounded-full text-sm flex items-center justify-center font-bold border-4 border-emerald-600">1</span>
-          </div>
-          <h3 className="font-bold text-white text-lg">{leaderboardData[0].name}</h3>
-          <p className="text-xs text-emerald-100 mb-6">{leaderboardData[0].school}</p>
-          <div className="text-4xl font-black text-white mb-2">{leaderboardData[0].points.toLocaleString()}</div>
-          <p className="text-[10px] font-bold uppercase text-emerald-200 tracking-widest">Mastery Points</p>
-          <div className="mt-6 flex items-center justify-center gap-1 text-amber-400">
-            <Star size={16} fill="currentColor" />
-            <Star size={16} fill="currentColor" />
-            <Star size={16} fill="currentColor" />
-            <Star size={16} fill="currentColor" />
-            <Star size={16} fill="currentColor" />
+        <div className="bg-linear-to-br from-blue-600 via-indigo-600 to-purple-700 p-12 rounded-[3.5rem] shadow-2xl shadow-blue-500/20 text-center order-1 md:order-2 transform md:-translate-y-12 scale-110 relative overflow-hidden group">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 blur-3xl rounded-full -mr-32 -mt-32" />
+          <div className="relative z-10">
+            <div className="w-24 h-24 bg-white/20 rounded-[2rem] flex items-center justify-center text-white mx-auto mb-8 relative backdrop-blur-md shadow-xl border border-white/20 group-hover:scale-110 transition-transform">
+              <Trophy size={48} className="drop-shadow-lg" />
+              <span className="absolute -top-4 -right-4 bg-amber-400 text-white w-10 h-10 rounded-full text-lg flex items-center justify-center font-black border-4 border-blue-600 shadow-lg">1</span>
+            </div>
+            <h3 className="font-black text-white text-2xl tracking-tight mb-2">{leaderboardData[0].name}</h3>
+            <p className="text-xs font-bold text-blue-100 mb-8 uppercase tracking-[0.15em] opacity-80">{leaderboardData[0].school}</p>
+            <div className="text-5xl font-black text-white mb-2 tracking-tighter drop-shadow-md">{leaderboardData[0].points.toLocaleString()}</div>
+            <p className="text-[10px] font-black uppercase text-blue-200 tracking-[0.3em] opacity-90">Mastery Points</p>
+            <div className="mt-8 flex items-center justify-center gap-1.5 text-amber-400">
+              <Star size={20} fill="currentColor" className="drop-shadow-sm" />
+              <Star size={20} fill="currentColor" className="drop-shadow-sm" />
+              <Star size={20} fill="currentColor" className="drop-shadow-sm" />
+              <Star size={20} fill="currentColor" className="drop-shadow-sm" />
+              <Star size={20} fill="currentColor" className="drop-shadow-sm" />
+            </div>
           </div>
         </div>
 
         {/* 3rd Place */}
-        <div className="bg-white p-8 rounded-[2.5rem] border border-neutral-200 shadow-sm text-center order-3">
-          <div className="w-16 h-16 bg-amber-50 rounded-2xl flex items-center justify-center text-amber-600 mx-auto mb-4 relative">
-            <Medal size={32} />
-            <span className="absolute -top-2 -right-2 bg-amber-600 text-white w-6 h-6 rounded-full text-xs flex items-center justify-center font-bold">3</span>
+        <div className="bg-white p-10 rounded-[3rem] border border-amber-100 shadow-sm text-center order-3 hover:shadow-xl transition-all hover:-translate-y-1">
+          <div className="w-20 h-20 bg-amber-50 rounded-3xl flex items-center justify-center text-amber-600 mx-auto mb-6 relative shadow-inner">
+            <Medal size={40} />
+            <span className="absolute -top-3 -right-3 bg-amber-600 text-white w-8 h-8 rounded-full text-sm flex items-center justify-center font-black border-4 border-white">3</span>
           </div>
-          <h3 className="font-bold text-neutral-900">{leaderboardData[2].name}</h3>
-          <p className="text-xs text-neutral-500 mb-4">{leaderboardData[2].school}</p>
-          <div className="text-2xl font-black text-neutral-900">{leaderboardData[2].points.toLocaleString()}</div>
-          <p className="text-[10px] font-bold uppercase text-neutral-400 tracking-widest">Points</p>
+          <h3 className="font-black text-slate-900 text-lg tracking-tight">{leaderboardData[2].name}</h3>
+          <p className="text-xs font-bold text-slate-500 mb-6 uppercase tracking-widest">{leaderboardData[2].school}</p>
+          <div className="text-3xl font-black text-slate-900 tracking-tighter">{leaderboardData[2].points.toLocaleString()}</div>
+          <p className="text-[10px] font-black uppercase text-slate-400 tracking-[0.2em] mt-1">Points</p>
         </div>
       </div>
 
       {/* List */}
-      <div className="bg-white rounded-[2.5rem] border border-neutral-200 shadow-sm overflow-hidden">
-        <div className="p-8 border-b border-neutral-100 flex items-center justify-between">
-          <h2 className="text-xl font-bold text-neutral-900 flex items-center gap-2">
-            <TrendingUp className="text-emerald-600" /> National Rankings
+      <div className="bg-white rounded-[3rem] border border-blue-50 shadow-sm overflow-hidden hover:shadow-xl transition-all">
+        <div className="p-10 border-b border-slate-50 flex items-center justify-between bg-slate-50/30">
+          <h2 className="text-2xl font-black text-slate-900 flex items-center gap-3 tracking-tight">
+            <TrendingUp className="text-blue-600" /> National Rankings
           </h2>
-          <span className="text-xs font-bold text-neutral-400 uppercase tracking-widest">Updated 5m ago</span>
+          <span className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em]">Updated 5m ago</span>
         </div>
-        <div className="divide-y divide-neutral-50">
+        <div className="divide-y divide-slate-50">
           {leaderboardData.slice(3).map((student) => (
-            <div key={student.rank} className="p-6 flex items-center justify-between hover:bg-neutral-50 transition-colors">
-              <div className="flex items-center gap-6">
-                <span className="w-8 text-neutral-400 font-bold text-lg">#{student.rank}</span>
-                <div className="w-12 h-12 bg-neutral-100 rounded-xl flex items-center justify-center text-neutral-600 font-bold">
+            <div key={student.rank} className="p-8 flex items-center justify-between hover:bg-blue-50/30 transition-all group">
+              <div className="flex items-center gap-8">
+                <span className="w-10 text-slate-300 font-black text-2xl group-hover:text-blue-200 transition-colors">#{student.rank}</span>
+                <div className="w-14 h-14 bg-slate-100 rounded-2xl flex items-center justify-center text-slate-600 font-black text-lg shadow-inner group-hover:bg-white group-hover:shadow-md transition-all">
                   {student.avatar}
                 </div>
                 <div>
-                  <h4 className="font-bold text-neutral-900">{student.name}</h4>
-                  <p className="text-xs text-neutral-500">{student.school}</p>
+                  <h4 className="font-black text-slate-900 text-lg tracking-tight">{student.name}</h4>
+                  <p className="text-xs font-bold text-slate-500 uppercase tracking-widest">{student.school}</p>
                 </div>
               </div>
               <div className="text-right">
-                <div className="font-black text-neutral-900">{student.points.toLocaleString()}</div>
-                <p className="text-[10px] font-bold uppercase text-neutral-400 tracking-widest">Points</p>
+                <div className="text-2xl font-black text-slate-900 tracking-tighter">{student.points.toLocaleString()}</div>
+                <p className="text-[10px] font-black uppercase text-slate-400 tracking-[0.2em]">Points</p>
               </div>
             </div>
           ))}
