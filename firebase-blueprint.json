@@ -1,0 +1,82 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Base user profile for students, teachers, and parents.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "role": { "type": "string", "enum": ["student", "teacher", "parent"] },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Extended profile for students including gamification and mastery data.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "level": { "type": "integer" },
+        "points": { "type": "integer" },
+        "mastery": { "type": "object", "description": "Map of topic names to mastery scores (0-100)" },
+        "teacherId": { "type": "string" },
+        "parentId": { "type": "string" }
+      },
+      "required": ["uid"]
+    },
+    "Question": {
+      "title": "Question",
+      "description": "A mathematics question following the Nigerian syllabus.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "topic": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "content": { "type": "string" },
+        "options": { "type": "array", "items": { "type": "string" } },
+        "correctIndex": { "type": "integer" },
+        "explanation": { "type": "string" },
+        "source": { "type": "string", "description": "WAEC, NECO, or AI-Generated" }
+      },
+      "required": ["topic", "content", "options", "correctIndex"]
+    },
+    "Exam": {
+      "title": "Exam",
+      "description": "A CBT exam session.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "duration": { "type": "integer", "description": "Duration in minutes" },
+        "questionIds": { "type": "array", "items": { "type": "string" } },
+        "totalPoints": { "type": "integer" }
+      },
+      "required": ["title", "duration", "questionIds"]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "The result of a student's exam attempt.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "examId": { "type": "string" },
+        "score": { "type": "integer" },
+        "answers": { "type": "array", "items": { "type": "integer" } },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "examId", "score"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": "User", "description": "User profiles" },
+    "/students/{uid}": { "schema": "StudentProfile", "description": "Student-specific data" },
+    "/questions/{id}": { "schema": "Question", "description": "Question bank" },
+    "/exams/{id}": { "schema": "Exam", "description": "Exam definitions" },
+    "/exams/{id}/results/{resultId}": { "schema": "ExamResult", "description": "Exam results" }
+  }
+}
