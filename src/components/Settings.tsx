@@ -10,8 +10,11 @@ import {
   User, 
   Check,
   Upload,
-  Trash2
+  Trash2,
+  LogOut
 } from 'lucide-react';
+import { signOut } from 'firebase/auth';
+import { auth } from '../firebase';
 import { useTheme } from '../lib/ThemeContext';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -147,6 +150,29 @@ export default function Settings() {
             <p className="text-sm text-slate-600 font-medium leading-relaxed">
               Changing the theme will update the primary colors across the entire application interface.
             </p>
+          </div>
+        </div>
+
+        {/* Account Settings */}
+        <div className="bg-white p-10 rounded-[3rem] border border-red-50 shadow-xl shadow-red-500/5 space-y-8 md:col-span-2">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 bg-red-100 rounded-2xl flex items-center justify-center text-red-600">
+              <LogOut size={24} />
+            </div>
+            <h2 className="text-2xl font-black text-slate-900 tracking-tight">Account</h2>
+          </div>
+
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6 p-8 bg-red-50/50 rounded-3xl border border-red-100">
+            <div>
+              <h3 className="text-lg font-black text-slate-900 tracking-tight">Sign Out</h3>
+              <p className="text-sm text-slate-600 font-medium">Log out of your account on this device.</p>
+            </div>
+            <button 
+              onClick={() => signOut(auth)}
+              className="flex items-center gap-2 px-8 py-4 bg-red-600 text-white rounded-2xl font-black uppercase tracking-widest text-sm hover:bg-red-700 transition-all shadow-lg shadow-red-200"
+            >
+              <LogOut size={20} /> Logout
+            </button>
           </div>
         </div>
       </div>

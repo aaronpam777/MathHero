@@ -17,7 +17,8 @@ import {
   Menu,
   X,
   GraduationCap,
-  Users
+  Users,
+  Award
 } from 'lucide-react';
 import { clsx, type ClassValue } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -107,17 +108,19 @@ export default function Layout({ children, activeTab, setActiveTab, role, setRol
       { id: 'arcade', label: 'Arcade Mode', icon: Gamepad2 },
       { id: 'tutor', label: 'AI Tutor', icon: MessageSquare },
       { id: 'leaderboard', label: 'Leaderboard', icon: Trophy },
+      { id: 'badges', label: 'Badges', icon: Award },
     ],
     teacher: [
       { id: 'home', label: 'Home', icon: Home },
       { id: 'dashboard', label: 'Class Analytics', icon: LayoutDashboard },
-      { id: 'students', label: 'Student Tracking', icon: Users },
-      { id: 'questions', label: 'Question Bank', icon: BookOpen },
     ],
     parent: [
       { id: 'home', label: 'Home', icon: Home },
       { id: 'dashboard', label: 'Child Progress', icon: LayoutDashboard },
-      { id: 'reports', label: 'Reports', icon: BookOpen },
+    ],
+    admin: [
+      { id: 'home', label: 'Home', icon: Home },
+      { id: 'dashboard', label: 'School Analytics', icon: LayoutDashboard },
     ]
   };
 
@@ -131,6 +134,7 @@ export default function Layout({ children, activeTab, setActiveTab, role, setRol
     arcade: "text-purple-700 bg-purple-50",
     tutor: "text-amber-700 bg-amber-50",
     leaderboard: "text-rose-700 bg-rose-50",
+    badges: "text-amber-700 bg-amber-50",
     students: "text-indigo-700 bg-indigo-50",
     questions: "text-indigo-700 bg-indigo-50",
     reports: "text-emerald-700 bg-emerald-50",
@@ -173,6 +177,7 @@ export default function Layout({ children, activeTab, setActiveTab, role, setRol
               <option value="student">Student View</option>
               <option value="teacher">Teacher View</option>
               <option value="parent">Parent View</option>
+              <option value="admin">Admin View</option>
             </select>
           </div>
 
@@ -230,7 +235,7 @@ export default function Layout({ children, activeTab, setActiveTab, role, setRol
           <div className="flex items-center gap-4">
             <div className="text-right hidden sm:block">
               <p className="text-sm font-bold text-slate-900">
-                {role === 'student' ? 'Aaron Pam' : role === 'teacher' ? 'Mr. Adebayo' : 'Mrs. Pam'}
+                {role === 'student' ? 'Aaron Pam' : role === 'teacher' ? 'Mr. Adebayo' : role === 'parent' ? 'Mrs. Pam' : 'School Admin'}
               </p>
               <p className={cn("text-xs font-medium capitalize", currentTheme.accent)}>{role}</p>
             </div>

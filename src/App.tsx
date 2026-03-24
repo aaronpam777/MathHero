@@ -13,9 +13,11 @@ import ExamInterface from './components/ExamInterface';
 import ArcadeMode from './components/ArcadeMode';
 import TeacherDashboard from './components/TeacherDashboard';
 import ParentDashboard from './components/ParentDashboard';
+import AdminDashboard from './components/AdminDashboard';
 import PredictiveEngine from './components/PredictiveEngine';
 import HomeSelection from './components/HomeSelection';
 import Leaderboard from './components/Leaderboard';
+import Badges from './components/Badges';
 import QuestionSolver from './components/QuestionSolver';
 import CBTExams from './components/CBTExams';
 import Settings from './components/Settings';
@@ -112,11 +114,13 @@ export default function App() {
       {activeTab === 'dashboard' && (
         role === 'student' ? <StudentDashboard /> : 
         role === 'teacher' ? <TeacherDashboard onNavigate={setActiveTab} /> : 
-        <ParentDashboard />
+        role === 'parent' ? <ParentDashboard /> :
+        <AdminDashboard />
       )}
       {activeTab === 'tutor' && <TutorChat />}
       {activeTab === 'solver' && <QuestionSolver />}
       {activeTab === 'leaderboard' && <Leaderboard />}
+      {activeTab === 'badges' && <Badges />}
       {activeTab === 'exams' && (
         <CBTExams onStartExam={() => setIsExamActive(true)} />
       )}

@@ -11,6 +11,7 @@ import {
   MessageSquare, 
   Trophy, 
   Sparkles,
+  Award,
   ChevronRight,
   Calculator,
   Settings as SettingsIcon
@@ -25,8 +26,8 @@ export default function HomeSelection({ onSelect, role }: HomeSelectionProps) {
   const modules = [
     {
       id: 'dashboard',
-      title: 'My Dashboard',
-      description: 'View your progress, mastery levels, and recent activity.',
+      title: role === 'teacher' ? 'Class Analytics' : role === 'parent' ? 'Child Progress' : role === 'admin' ? 'School Analytics' : 'My Dashboard',
+      description: role === 'teacher' ? 'Track student performance and class mastery.' : role === 'parent' ? 'Monitor your child\'s learning progress.' : role === 'admin' ? 'Monitor performance across all classes and students.' : 'View your progress, mastery levels, and recent activity.',
       icon: <LayoutDashboard size={32} />,
       color: 'bg-blue-50 text-blue-600',
       hover: 'hover:border-blue-500 hover:bg-blue-50/30'
@@ -64,6 +65,14 @@ export default function HomeSelection({ onSelect, role }: HomeSelectionProps) {
       hover: 'hover:border-rose-500 hover:bg-rose-50/30'
     },
     {
+      id: 'badges',
+      title: 'Badges',
+      description: 'Collect achievements and show off your math skills.',
+      icon: <Award size={32} />,
+      color: 'bg-amber-50 text-amber-600',
+      hover: 'hover:border-amber-500 hover:bg-amber-50/30'
+    },
+    {
       id: 'solver',
       title: 'Question Solver',
       description: 'Type or snap a photo of any math problem for a step-by-step solution.',
@@ -87,7 +96,12 @@ export default function HomeSelection({ onSelect, role }: HomeSelectionProps) {
       color: 'bg-slate-50 text-slate-600',
       hover: 'hover:border-slate-500 hover:bg-slate-50/30'
     }
-  ];
+  ].filter(module => {
+    if (role === 'teacher' || role === 'parent' || role === 'admin') {
+      return module.id === 'dashboard';
+    }
+    return true;
+  });
 
   return (
     <div className="max-w-6xl mx-auto py-12 px-6">
@@ -119,22 +133,6 @@ export default function HomeSelection({ onSelect, role }: HomeSelectionProps) {
           </button>
         ))}
       </div>
-
-      {role === 'teacher' && (
-        <div className="mt-20 p-10 bg-linear-to-br from-slate-900 to-blue-950 rounded-[3rem] text-white flex flex-col lg:flex-row items-center justify-between gap-10 shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 blur-3xl rounded-full -mr-32 -mt-32" />
-          <div className="relative z-10">
-            <h3 className="text-3xl font-black mb-3 tracking-tight">Teacher Control Center</h3>
-            <p className="text-slate-400 text-lg">Manage your students, view class reports, and set custom assignments.</p>
-          </div>
-          <button 
-            onClick={() => onSelect('students')}
-            className="bg-blue-600 hover:bg-blue-500 text-white px-10 py-5 rounded-2xl font-black uppercase tracking-widest text-sm transition-all whitespace-nowrap shadow-xl hover:shadow-blue-500/20 relative z-10"
-          >
-            Go to Class Management
-          </button>
-        </div>
-      )}
     </div>
   );
 }
